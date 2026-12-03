@@ -14,6 +14,18 @@ const nextConfig: NextConfig = {
     // Allow remote avatars/logos pasted as URLs in the builder.
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
+  async headers() {
+    // Search Console listed fonts, icons and the manifest as "Crawled -
+    // currently not indexed" on the tertiaryinfotech.com domain property.
+    // noindex moves them out of that report; browsers are unaffected. 2026-12-03.
+    const noindex = [{ key: "X-Robots-Tag", value: "noindex" }];
+    return [
+      { source: "/_next/static/:path*", headers: noindex },
+      { source: "/favicon.ico", headers: noindex },
+      { source: "/manifest.webmanifest", headers: noindex },
+      { source: "/manifest.json", headers: noindex },
+    ];
+  },
 };
 
 export default nextConfig;
