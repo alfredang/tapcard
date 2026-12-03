@@ -29,7 +29,9 @@ export const metadata: Metadata = {
     "lead capture",
     "business card CRM",
   ],
-  alternates: { canonical: "/" },
+  // "./" resolves to each route's own path. A bare "/" here made /help and
+  // /privacy canonicalise to the homepage. 2026-12-03.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     url: SITE_URL,
