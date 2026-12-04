@@ -6,7 +6,7 @@ export const metadata = {
   description: "How Tapcard collects, uses, and protects your information.",
 };
 
-const UPDATED = "21 October 2026";
+const UPDATED = "4 December 2026";
 const SUPPORT_EMAIL = "support@tertiaryinfotech.com";
 
 /** Mirrors the App Store "App Privacy" label — keep the two in step. */
@@ -23,7 +23,7 @@ const APP_DATA: [string, string, string][] = [
   ],
   [
     "Photos",
-    "The profile photo, banner and logo you add to your card",
+    "The profile photo, banner and logo you add to your card, and the photos of business cards you scan into Contacts",
     "App functionality",
   ],
   [
@@ -101,7 +101,8 @@ export default function PrivacyPage() {
                 people that you save: business cards you scan, QR codes you scan, contacts you type
                 in, and leads captured when someone shares their information through your card.
                 These can include a name, job title, company, email, phone and WhatsApp numbers,
-                address, website and your own notes.
+                address, website, categories, your own notes, and the photo of the business card you
+                scanned, so it is on all your devices and on the website.
               </li>
               <li>
                 <span className="text-foreground">Planner</span> — tasks, reminders and
@@ -161,8 +162,9 @@ export default function PrivacyPage() {
               <li>
                 <span className="text-foreground">Card scanning</span> — when you scan a paper
                 business card, the camera image is read on your phone (text recognition and, where
-                available, Apple Intelligence). The photo itself is not uploaded; only the details
-                you review and save are sent to your account.
+                available, Apple Intelligence). Only the details you review and save are sent to
+                your account, with the photo of the card when you save it to Contacts (so you can
+                see the original card on any device). The photo of your own card is not uploaded.
               </li>
               <li>
                 <span className="text-foreground">Apple Intelligence images</span> — banners and
@@ -238,7 +240,7 @@ export default function PrivacyPage() {
               We keep your information for as long as your account is active. You can delete your
               account at any time from <span className="text-foreground">Settings &rarr; Delete
               account</span> in the app. Deleting your account removes your cards and their
-              analytics, your contacts, leads, deals, tasks and appointments, and your sign-in
+              analytics, your contacts (with their business-card photos), leads, deals, tasks and appointments, and your sign-in
               links, and anonymizes your account so it can no longer be signed into. Server backups
               are overwritten on a rolling basis. To ask for deletion another way, email us.
             </p>

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { contactSchema } from "@/lib/validators";
 import { getMobileUserId } from "@/lib/mobile-auth";
+import { cardImageInclude, withCardImageAt } from "@/lib/contact-card-image";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Mobile contacts sync — list and create the signed-in user's contacts.
@@ -16,8 +17,9 @@ export async function GET(req: Request) {
   const contacts = await prisma.contact.findMany({
     where: { userId },
     orderBy: { createdAt: "desc" },
+    include: cardImageInclude,
   });
-  return NextResponse.json({ contacts });
+  return NextResponse.json({ contacts: contacts.map(withCardImageAt) });
 }
 
 export async function POST(req: Request) {
@@ -35,6 +37,7 @@ export async function POST(req: Request) {
 
   const contact = await prisma.contact.create({
     data: { ...parsed.data, userId },
+    include: cardImageInclude,
   });
-  return NextResponse.json({ contact });
+  return NextResponse.json({ contact: withCardImageAt(contact) });
 }

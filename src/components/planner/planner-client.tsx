@@ -465,6 +465,8 @@ function TaskRow({
 }) {
   const done = task.status === "DONE";
   const due = task.dueAt ? time(task.dueAt) : null;
+  // Read at render on purpose: the row re-renders whenever the list changes.
+  // eslint-disable-next-line react-hooks/purity
   const overdue = !!task.dueAt && !done && new Date(task.dueAt).getTime() < Date.now();
   return (
     <div className="group flex items-center gap-3 rounded-xl border border-border bg-surface/80 p-3 transition-colors hover:border-primary/30">

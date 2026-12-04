@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { contactSchema } from "@/lib/validators";
 import { getMobileUserId } from "@/lib/mobile-auth";
+import { cardImageInclude, withCardImageAt } from "@/lib/contact-card-image";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Mobile contact update / delete — token-based twin of /api/contacts/[id].
@@ -29,8 +30,12 @@ export async function PATCH(req: Request, { params }: Ctx) {
     );
   }
 
-  const contact = await prisma.contact.update({ where: { id }, data: parsed.data });
-  return NextResponse.json({ contact });
+  const contact = await prisma.contact.update({
+    where: { id },
+    data: parsed.data,
+    include: cardImageInclude,
+  });
+  return NextResponse.json({ contact: withCardImageAt(contact) });
 }
 
 export async function DELETE(req: Request, { params }: Ctx) {

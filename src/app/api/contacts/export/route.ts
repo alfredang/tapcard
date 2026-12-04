@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { getUserId } from "@/lib/session";
+import { parseNotes } from "@/lib/contact-notes";
 
 function csvCell(value: unknown) {
   const s = value == null ? "" : String(value);
@@ -23,12 +24,18 @@ export async function GET() {
     "Phone",
     "WhatsApp",
     "Address",
-    "Tags",
+    "Office",
+    "Website",
+    "LinkedIn",
+    "Categories",
+    "Opportunities",
     "Notes",
     "Created",
   ];
-  const rows = contacts.map((c) =>
-    [
+  const rows = contacts.map((c) => {
+    // Office / Website / LinkedIn live in the notes as labelled lines.
+    const n = parseNotes(c.notes);
+    return [
       c.name,
       c.company,
       c.position,
@@ -36,13 +43,17 @@ export async function GET() {
       c.phone,
       c.whatsapp,
       c.address,
+      n.office,
+      n.website,
+      n.linkedin,
       c.tags,
+      n.opportunities,
       c.notes,
       c.createdAt.toISOString(),
     ]
       .map(csvCell)
-      .join(","),
-  );
+      .join(",");
+  });
   const csv = [headers.map(csvCell).join(","), ...rows].join("\r\n");
 
   return new Response(csv, {

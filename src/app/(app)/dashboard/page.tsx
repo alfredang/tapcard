@@ -17,28 +17,27 @@ import { PageHeader } from "@/components/app/page-header";
 import { StatCard } from "@/components/app/stat-card";
 import { EmptyState } from "@/components/ui/empty-state";
 import { relativeTime } from "@/lib/utils";
+import { analyticsSummary } from "@/lib/analytics-summary";
 
 export const metadata = { title: "Dashboard — Tapcard" };
 
 export default async function DashboardPage() {
   const user = await requireUser();
 
-  const [contacts, totalLeads, newLeads, wonDeals, lostDeals, views, recentLeads] =
-    await Promise.all([
-      prisma.contact.count({ where: { userId: user.id } }),
-      prisma.lead.count({ where: { userId: user.id } }),
-      prisma.lead.count({ where: { userId: user.id, status: "NEW" } }),
-      prisma.deal.count({ where: { userId: user.id, stage: "WON" } }),
-      prisma.deal.count({ where: { userId: user.id, stage: "LOST" } }),
-      prisma.analyticsEvent.count({
-        where: { card: { userId: user.id }, type: "VIEW" },
-      }),
-      prisma.lead.findMany({
-        where: { userId: user.id },
-        orderBy: { createdAt: "desc" },
-        take: 6,
-      }),
-    ]);
+  // Contacts, leads and views come from the same summary as Analytics and
+  // the apps, so every screen shows one number.
+  const [summary, newLeads, wonDeals, lostDeals, recentLeads] = await Promise.all([
+    analyticsSummary(user.id!),
+    prisma.lead.count({ where: { userId: user.id, status: "NEW" } }),
+    prisma.deal.count({ where: { userId: user.id, stage: "WON" } }),
+    prisma.deal.count({ where: { userId: user.id, stage: "LOST" } }),
+    prisma.lead.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+      take: 6,
+    }),
+  ]);
+  const { contacts, leads: totalLeads, views } = summary.totals;
 
   const stats = [
     { label: "Total Contacts", value: contacts, icon: Users, tone: "primary" },

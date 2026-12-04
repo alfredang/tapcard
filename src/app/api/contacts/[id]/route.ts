@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { getUserId } from "@/lib/session";
 import { contactSchema } from "@/lib/validators";
+import { cardImageInclude, withCardImageAt } from "@/lib/contact-card-image";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -24,8 +25,9 @@ export async function PATCH(req: Request, { params }: Ctx) {
   const contact = await prisma.contact.update({
     where: { id },
     data: parsed.data,
+    include: cardImageInclude,
   });
-  return NextResponse.json({ contact });
+  return NextResponse.json({ contact: withCardImageAt(contact) });
 }
 
 export async function DELETE(_req: Request, { params }: Ctx) {

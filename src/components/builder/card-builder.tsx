@@ -237,6 +237,8 @@ export function CardBuilder({
   }, [state]);
   const needsName = !state.fullName?.trim();
 
+  const customDesign = Boolean(state.coverBanner?.trim());
+
   const set = useCallback(
     (key: keyof BuilderState) => (value: unknown) =>
       setState((s) => ({ ...s, [key]: value })),
@@ -484,7 +486,9 @@ export function CardBuilder({
               onChange={set("profilePhoto")}
               placeholder="https://…/photo.jpg — or upload below"
             />
-            {cardId && (
+            {/* Only offered once LinkedIn sign-in is configured: without it
+                there is no way to read the photo, and the button only confused. */}
+            {cardId && linkedinEnabled && (
               <button
                 type="button"
                 onClick={importLinkedInPhoto}
@@ -575,7 +579,20 @@ export function CardBuilder({
               label="WhatsApp number"
               value={state.whatsapp ?? ""}
               onChange={set("whatsapp")}
-              placeholder="14155550142"
+              placeholder="Your mobile, if it's on WhatsApp"
+              action={
+                // The WhatsApp QR already chats with the mobile; this makes
+                // the card show a matching WhatsApp row (iOS 1.7.0).
+                !state.whatsapp?.trim() && state.mobile?.trim() ? (
+                  <button
+                    type="button"
+                    onClick={() => set("whatsapp")(state.mobile?.trim() ?? "")}
+                    className="text-primary text-xs font-semibold hover:underline"
+                  >
+                    Same as mobile
+                  </button>
+                ) : null
+              }
             />
             <TextField
               label="Email"
@@ -653,14 +670,40 @@ export function CardBuilder({
         {/* Right — design + publish + share */}
         <div className="order-3 space-y-4">
           <Surface className="p-4">
-            <h3 className="mb-3 text-sm font-semibold">Design templates</h3>
+            <h3 className="mb-3 text-sm font-semibold">
+              {customDesign ? "Design · Custom" : "Design templates"}
+            </h3>
             <div className="grid grid-cols-3 gap-2">
+              {/* A card whose banner is its own image reads "Custom" and leads
+                  the grid, selected; picking a template clears the banner so
+                  its artwork shows again (iOS 1.7.0). */}
+              {customDesign && (
+                <button
+                  type="button"
+                  aria-pressed="true"
+                  className="border-primary ring-primary/40 rounded-lg border p-1 text-center ring-2"
+                >
+                  <span className="bg-surface-2 relative mb-1 block h-16 w-full overflow-hidden rounded">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={state.coverBanner ?? ""}
+                      alt=""
+                      className="absolute inset-0 h-full w-full object-cover"
+                    />
+                  </span>
+                  <span className="text-[11px] font-medium">Custom</span>
+                </button>
+              )}
               {THEME_LIST.map((t) => (
                 <button
                   key={t.key}
-                  onClick={() => set("theme")(t.key)}
+                  type="button"
+                  aria-pressed={!customDesign && state.theme === t.key}
+                  onClick={() =>
+                    setState((s) => ({ ...s, theme: t.key, coverBanner: "" }))
+                  }
                   className={`rounded-lg border p-1 text-center transition ${
-                    state.theme === t.key
+                    !customDesign && state.theme === t.key
                       ? "border-primary ring-primary/40 ring-2"
                       : "border-border hover:border-primary/40"
                   }`}

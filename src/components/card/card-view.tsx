@@ -222,7 +222,7 @@ export function CardView({
             theme={t}
             accent={accent}
           >
-            WhatsApp
+            {card.whatsapp}
           </Row>
         )}
         {card.website && (

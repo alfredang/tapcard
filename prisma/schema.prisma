@@ -103,12 +103,12 @@ enum AppointmentStatus {
 // ─── Auth.js ────────────────────────────────────────────────────────────────
 
 model User {
-  id            String    @id @default(cuid())
-  name          String?
-  email         String    @unique
-  emailVerified DateTime?
-  image         String?
-  password      String? // bcrypt hash; null for OAuth/OTP-only accounts
+  id               String    @id @default(cuid())
+  name             String?
+  email            String    @unique
+  emailVerified    DateTime?
+  image            String?
+  password         String? // bcrypt hash; null for OAuth/OTP-only accounts
   // Google Calendar connection (separate from sign-in): a stored refresh token
   // lets the server insert appointments into the user's own Google Calendar.
   googleCalRefresh String?
@@ -119,11 +119,14 @@ model User {
   // card's QR opens by default: WHATSAPP | LINKEDIN | CARD. whatsappQr is
   // the owner's WhatsApp contact link (https://wa.me/qr/…) — when set, the
   // WhatsApp QR adds them as a contact like WhatsApp's own; "" = not set.
-  countryCode   String    @default("65")
-  qrMode        String    @default("WHATSAPP")
-  whatsappQr    String    @default("")
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  countryCode      String    @default("65")
+  qrMode           String    @default("WHATSAPP")
+  whatsappQr       String    @default("")
+  // The owner's contact categories, in order, comma-separated ("Work,Clients").
+  // Shared by the apps and the web so the pick list follows the account.
+  contactTags      String    @default("")
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
 
   accounts     Account[]
   sessions     Session[]
@@ -197,10 +200,10 @@ model Organization {
 }
 
 model Membership {
-  id      String @id @default(cuid())
-  userId  String
-  orgId   String
-  role    Role   @default(MEMBER)
+  id     String @id @default(cuid())
+  userId String
+  orgId  String
+  role   Role   @default(MEMBER)
 
   user User         @relation(fields: [userId], references: [id], onDelete: Cascade)
   org  Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
@@ -217,13 +220,13 @@ model Card {
   published Boolean @default(false)
 
   // Personal
-  fullName    String
-  jobTitle    String?
-  company     String?
-  department  String?
-  bio         String? @db.Text
-  about       String? @db.Text
-  tagline     String?
+  fullName   String
+  jobTitle   String?
+  company    String?
+  department String?
+  bio        String? @db.Text
+  about      String? @db.Text
+  tagline    String?
 
   // Contact
   mobile      String?
@@ -295,9 +298,9 @@ model Lead {
 
   createdAt DateTime @default(now())
 
-  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
-  card      Card?      @relation(fields: [cardId], references: [id], onDelete: SetNull)
-  contact   Contact?   @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  card      Card?    @relation(fields: [cardId], references: [id], onDelete: SetNull)
+  contact   Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
   contactId String?
 
   @@index([userId, status])
@@ -320,13 +323,26 @@ model Contact {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user       User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cardImage  ContactCardImage?
   deals      Deal[]
   activities Activity[]
   tasks      Task[]
   leads      Lead[]
 
   @@index([userId])
+}
+
+/// The photo of the business card a contact was scanned from. Its own table
+/// so contact lists never load the bytes; served by
+/// /api/contacts/[id]/card-image (web) and /api/mobile/contacts/[id]/card-image.
+model ContactCardImage {
+  contactId String   @id
+  data      Bytes
+  mimeType  String   @default("image/jpeg")
+  updatedAt DateTime @updatedAt
+
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
 }
 
 model Deal {

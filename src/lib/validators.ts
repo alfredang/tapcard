@@ -104,7 +104,9 @@ export const contactSchema = z.object({
   phone: optionalStr,
   whatsapp: optionalStr,
   address: optionalStr,
-  notes: z.string().trim().max(2000).or(z.literal("")).nullish(),
+  // Room for the Office/Website/LinkedIn lines, opportunities and the dated
+  // "Before the card scanned on …" history a merge adds.
+  notes: z.string().trim().max(10000).or(z.literal("")).nullish(),
   tags: optionalStr,
 });
 

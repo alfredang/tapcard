@@ -12,6 +12,7 @@ import {
   BarChart3,
   CalendarDays,
   Settings,
+  Info,
   Sparkles,
   LogOut,
   Menu,
@@ -29,6 +30,7 @@ const NAV = [
   { href: "/analytics", label: "Analytics", icon: BarChart3 },
   { href: "/planner", label: "Planner", icon: CalendarDays },
   { href: "/settings", label: "Settings", icon: Settings },
+  { href: "/about", label: "About & Feedback", icon: Info },
 ];
 
 export function Sidebar({

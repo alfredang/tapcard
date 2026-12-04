@@ -20,6 +20,23 @@ export interface UserPrefs {
   /// unset. When set, the WhatsApp QR adds them as a contact, exactly like
   /// the code in WhatsApp → QR code.
   whatsappQr: string;
+  /// The owner's contact categories, in display order ("Work", "Clients", …).
+  /// Empty until the user changes them; clients then show their defaults.
+  contactTags: string[];
+}
+
+/// "Work, Clients ,work" → ["Work", "Clients"]: trimmed, de-duplicated
+/// ignoring case, first spelling kept.
+export function parseTags(raw: string | null | undefined): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const part of (raw ?? "").split(",")) {
+    const tag = part.trim();
+    if (!tag || seen.has(tag.toLowerCase())) continue;
+    seen.add(tag.toLowerCase());
+    out.push(tag);
+  }
+  return out;
 }
 
 /// Pull a WhatsApp contact link out of whatever was pasted — WhatsApp's share
@@ -54,15 +71,22 @@ export const prefsSchema = z
         }
         return link;
       }),
+    // The whole ordered list; [] clears it. Commas can't be in a name: tags
+    // are stored comma-separated, like a contact's tags.
+    contactTags: z
+      .array(z.string().trim().min(1).max(40).refine((t) => !t.includes(","), "No commas in a category"))
+      .max(100)
+      .transform((tags) => parseTags(tags.join(",")).join(",")),
   })
   .partial();
 
-const select = { countryCode: true, qrMode: true, whatsappQr: true } as const;
+const select = { countryCode: true, qrMode: true, whatsappQr: true, contactTags: true } as const;
 
 function normalize(row: {
   countryCode: string;
   qrMode: string;
   whatsappQr: string;
+  contactTags: string;
 }): UserPrefs {
   return {
     countryCode: row.countryCode || "65",
@@ -70,12 +94,15 @@ function normalize(row: {
       ? (row.qrMode as QrModeKey)
       : "WHATSAPP",
     whatsappQr: row.whatsappQr || "",
+    contactTags: parseTags(row.contactTags),
   };
 }
 
 export async function getUserPrefs(userId: string): Promise<UserPrefs> {
   const row = await prisma.user.findUnique({ where: { id: userId }, select });
-  return normalize(row ?? { countryCode: "65", qrMode: "WHATSAPP", whatsappQr: "" });
+  return normalize(
+    row ?? { countryCode: "65", qrMode: "WHATSAPP", whatsappQr: "", contactTags: "" },
+  );
 }
 
 /// Validate and apply a partial update. Returns the saved prefs, or an error

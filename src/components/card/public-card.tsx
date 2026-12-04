@@ -37,6 +37,8 @@ export function PublicCard({ card }: { card: CardData }) {
     }).then(setQr);
   }, [showQr, qr, slug]);
 
+  const shareUrl = appUrl(`/c/${slug}`);
+
   // Fire analytics on mount: a view, plus a QR scan when arriving via ?src=qr.
   useEffect(() => {
     track(slug, "VIEW");
@@ -59,6 +61,8 @@ export function PublicCard({ card }: { card: CardData }) {
       card.countryCode,
     );
     if (!target) return;
+    // One-off hand-off on mount: shows the "opening WhatsApp" note.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setWaHandoff(target);
     track(slug, "WHATSAPP_CLICK", { src: "qr" });
     const timer = setTimeout(() => {
@@ -71,7 +75,6 @@ export function PublicCard({ card }: { card: CardData }) {
   const onTrack = (type: string, meta?: Record<string, string>) =>
     track(slug, type, meta);
 
-  const shareUrl = appUrl(`/c/${slug}`);
   // Forward this card to someone else: wa.me with no number opens WhatsApp's
   // chat picker. (Addressing it to the owner's own number made no sense.)
   const waShare = `https://wa.me/?text=${encodeURIComponent(

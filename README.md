@@ -45,14 +45,15 @@ relationship.
 | 📱  | **QR codes**         | Scan-to-WhatsApp (opens a chat with you, pre-filled with "Hi Alfred, I have added your contact to my WhatsApp."), LinkedIn, or open card — default set in Settings; plus save contact / email / website, color customization and PNG / SVG export. The zoom button flashes any QR full screen (switch WhatsApp ↔ LinkedIn in place; screen kept awake). |
 | 📇  | **Save to Contacts** | One-tap vCard (VCF) export compatible with iPhone, Android, Google and Outlook.                                          |
 | 💬  | **WhatsApp**         | Message, request-a-quote and share deep links. Local numbers get the account's country code (`9698 3731` → `wa.me/6596983731`), so links never hit WhatsApp's "invalid number" error. |
-| ⚙️  | **Synced settings**  | Country code, default QR and card design are edited in the mobile apps (or `/settings`) and sync both ways via `/api/mobile/settings`. Card edits made in the app (design, accent, photo, banner) show on an open web builder within 15 s, and each side saves only the fields it changed. **Use my LinkedIn photo** imports the profile photo through Sign In with LinkedIn (needs `LINKEDIN_CLIENT_ID` / `LINKEDIN_CLIENT_SECRET`). |
+| ⚙️  | **Synced settings**  | Country code, default QR and card design are edited in the mobile apps (or `/settings`) and sync both ways via `/api/mobile/settings`. Card edits made in the app (design, accent, photo, banner) show on an open web builder within 15 s, and each side saves only the fields it changed. **Use my LinkedIn photo** imports the profile photo through Sign In with LinkedIn, from the web builder or right inside the apps (`/api/mobile/linkedin/connect` → LinkedIn → `tapcard://linkedin`); the option only appears once `LINKEDIN_CLIENT_ID` / `LINKEDIN_CLIENT_SECRET` are set. Contact categories (`contactTags`) sync too. |
 | 🎯  | **Lead capture**     | Visitors leave their details straight from your card — leads flow into the CRM.                                          |
-| 📊  | **CRM**              | Contacts (CRUD, search, CSV export), leads inbox, and a drag-and-drop Kanban sales pipeline (7 stages).                  |
+| 📊  | **CRM**              | Contacts with categories (filter bar + manager: add, rename, reorder, delete), Company / Reach them / Opportunities sections, Call · WhatsApp · Email buttons, the scanned business-card photo (stored with the account, shared by web, iOS and Android), duplicate detection that merges a re-scan or a lead into the existing contact, CSV export, leads inbox, and a drag-and-drop Kanban sales pipeline (7 stages). |
 | 📲  | **Mobile-first**     | The iOS and Android apps are the primary experience; on phones the web app uses the same bottom tabs (Home · Cards · Contacts · Planner · Settings) and Safari offers the App Store app. |
 | 🍎  | **iOS app**          | Tertiary Tapcard on the App Store — scan your own paper card or other people's into Contacts (single-shot, Apple Intelligence parsing), Apple/Google sign-in, QR sharing.                                                         |
 | 🤖  | **Android app**      | Native Jetpack Compose companion ([tapcardapp_android](https://github.com/alfredang/tapcardapp_android)) — same synced settings, QR modes and 20 designs. |
 | 🤖  | **AI**               | Bio / about generation and lead scoring via the **Claude Agent SDK** (subscription — no API key).                        |
-| 📈  | **Analytics**        | Card views, QR scans, downloads and click tracking with an engagement dashboard.                                         |
+| 📈  | **Analytics**        | Views, taps, leads (every Lead row) and contacts, overall and for the last 30 days, with an engagement breakdown; the web page and the apps read one summary (`src/lib/analytics-summary.ts`). |
+| 💡  | **About & feedback** | `/about` and the apps' About tab: what Tapcard is, links, and a feedback form sent by WhatsApp or email. |
 | 🔐  | **Auth**             | Email + password, one-time email codes, and Google SSO. (Microsoft / LinkedIn SSO auto-enable when configured.) |
 | 🛡️  | **Privacy**          | [Privacy policy](https://tapcard.tertiaryinfotech.com/privacy) (PDPA) with an at-a-glance table matching the App Store privacy label; account deletion removes cards, contacts, leads, deals, tasks and appointments. |
 
@@ -213,6 +214,11 @@ Runs Postgres + the app (Next.js standalone output) together.
 See [`.env.example`](./.env.example). Key ones: `DATABASE_URL`, `AUTH_SECRET`, `NEXT_PUBLIC_APP_URL`,
 `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`, the optional
 `MICROSOFT_/LINKEDIN_CLIENT_ID/SECRET`, and `CLAUDE_CODE_OAUTH_TOKEN`.
+
+**Enabling LinkedIn photos.** Create an app at [linkedin.com/developers](https://www.linkedin.com/developers/apps), add the
+**Sign In with LinkedIn using OpenID Connect** product, and register both redirect URLs:
+`https://<your-domain>/api/auth/callback/linkedin` (web) and `https://<your-domain>/api/mobile/linkedin/callback` (apps).
+Set `LINKEDIN_CLIENT_ID` / `LINKEDIN_CLIENT_SECRET` and redeploy; "Use my LinkedIn photo" then appears on the web and in both apps.
 
 ### Sign-in
 

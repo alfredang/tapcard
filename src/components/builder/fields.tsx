@@ -47,17 +47,22 @@ export function TextField({
   onChange,
   placeholder,
   type = "text",
+  action,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   placeholder?: string;
   type?: string;
+  action?: React.ReactNode;
 }) {
   const id = useId();
   return (
     <div>
-      <Label htmlFor={id}>{label}</Label>
+      <div className="flex items-center justify-between">
+        <Label htmlFor={id}>{label}</Label>
+        {action}
+      </div>
       <Input
         id={id}
         type={type}
