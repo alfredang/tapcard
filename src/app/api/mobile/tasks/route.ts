@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getMobileUserId } from "@/lib/mobile-auth";
+import { ownedContactId } from "@/lib/owned-contact";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Mobile tasks — the signed-in user's to-dos. Token-auth twin of the web CRM's
@@ -14,6 +15,8 @@ const createSchema = z.object({
   status: z.enum(["TODO", "IN_PROGRESS", "DONE"]).optional(),
   dueAt: z.string().datetime().nullish(),
   contactId: z.string().nullish(),
+  priority: z.enum(["LOW", "MEDIUM", "HIGH"]).optional(),
+  tags: z.string().max(500).optional(),
 });
 
 export async function GET(req: Request) {
@@ -42,6 +45,8 @@ export async function POST(req: Request) {
   }
 
   const d = parsed.data;
+  const contactId = await ownedContactId(userId, d.contactId);
+  if (contactId === false) return NextResponse.json({ error: "Contact not found" }, { status: 400 });
   const task = await prisma.task.create({
     data: {
       userId,
@@ -49,7 +54,9 @@ export async function POST(req: Request) {
       type: d.type ?? "FOLLOW_UP",
       status: d.status ?? "TODO",
       dueAt: d.dueAt ? new Date(d.dueAt) : null,
-      contactId: d.contactId || null,
+      contactId: contactId ?? null,
+      priority: d.priority ?? "MEDIUM",
+      tags: d.tags?.trim() ?? "",
     },
   });
   return NextResponse.json({ task });

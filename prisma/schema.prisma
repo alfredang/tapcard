@@ -87,6 +87,12 @@ enum TaskType {
   MEETING
 }
 
+enum TaskPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
 enum TaskStatus {
   TODO
   IN_PROGRESS
@@ -328,6 +334,7 @@ model Contact {
   deals      Deal[]
   activities Activity[]
   tasks      Task[]
+  appointments Appointment[]
   leads      Lead[]
 
   @@index([userId])
@@ -385,6 +392,9 @@ model Task {
   type      TaskType   @default(FOLLOW_UP)
   status    TaskStatus @default(TODO)
   dueAt     DateTime?
+  /// The apps show tasks as Opportunities: a priority and comma-separated tags.
+  priority  TaskPriority @default(MEDIUM)
+  tags      String       @default("")
   createdAt DateTime   @default(now())
 
   user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -396,6 +406,8 @@ model Task {
 model Appointment {
   id        String            @id @default(cuid())
   userId    String
+  /// The contact this appointment is with (set from the apps).
+  contactId String?
   name      String
   email     String?
   startAt   DateTime
@@ -404,7 +416,9 @@ model Appointment {
   notes     String?           @db.Text
   createdAt DateTime          @default(now())
 
-  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: SetNull)
 
   @@index([userId, startAt])
+  @@index([contactId])
 }

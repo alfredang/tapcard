@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getMobileUserId } from "@/lib/mobile-auth";
+import { ownedContactId } from "@/lib/owned-contact";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -12,6 +13,7 @@ const patchSchema = z.object({
   endAt: z.string().datetime().optional(),
   status: z.enum(["REQUESTED", "CONFIRMED", "CANCELLED", "COMPLETED"]).optional(),
   notes: z.string().max(2000).or(z.literal("")).nullish(),
+  contactId: z.string().nullish(),
 });
 
 export async function PATCH(req: Request, { params }: Ctx) {
@@ -34,6 +36,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
   }
 
   const d = parsed.data;
+  const contactId = await ownedContactId(userId, d.contactId);
+  if (contactId === false) return NextResponse.json({ error: "Contact not found" }, { status: 400 });
   const appointment = await prisma.appointment.update({
     where: { id },
     data: {
@@ -43,6 +47,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
       ...(d.endAt !== undefined ? { endAt: new Date(d.endAt) } : {}),
       ...(d.status !== undefined ? { status: d.status } : {}),
       ...(d.notes !== undefined ? { notes: d.notes || null } : {}),
+      ...(contactId !== undefined ? { contactId } : {}),
     },
   });
   return NextResponse.json({ appointment });

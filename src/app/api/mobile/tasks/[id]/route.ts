@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { getMobileUserId } from "@/lib/mobile-auth";
+import { ownedContactId } from "@/lib/owned-contact";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -11,6 +12,8 @@ const patchSchema = z.object({
   status: z.enum(["TODO", "IN_PROGRESS", "DONE"]).optional(),
   dueAt: z.string().datetime().nullish(),
   contactId: z.string().nullish(),
+  priority: z.enum(["LOW", "MEDIUM", "HIGH"]).optional(),
+  tags: z.string().max(500).optional(),
 });
 
 export async function PATCH(req: Request, { params }: Ctx) {
@@ -33,6 +36,8 @@ export async function PATCH(req: Request, { params }: Ctx) {
   }
 
   const d = parsed.data;
+  const contactId = await ownedContactId(userId, d.contactId);
+  if (contactId === false) return NextResponse.json({ error: "Contact not found" }, { status: 400 });
   const task = await prisma.task.update({
     where: { id },
     data: {
@@ -40,7 +45,9 @@ export async function PATCH(req: Request, { params }: Ctx) {
       ...(d.type !== undefined ? { type: d.type } : {}),
       ...(d.status !== undefined ? { status: d.status } : {}),
       ...(d.dueAt !== undefined ? { dueAt: d.dueAt ? new Date(d.dueAt) : null } : {}),
-      ...(d.contactId !== undefined ? { contactId: d.contactId || null } : {}),
+      ...(contactId !== undefined ? { contactId } : {}),
+      ...(d.priority !== undefined ? { priority: d.priority } : {}),
+      ...(d.tags !== undefined ? { tags: d.tags.trim() } : {}),
     },
   });
   return NextResponse.json({ task });
