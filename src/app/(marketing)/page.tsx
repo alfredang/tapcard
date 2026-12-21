@@ -169,7 +169,7 @@ const PRICING = [
   {
     name: "Professional",
     price: "$9",
-    period: "/mo",
+    period: "per month",
     features: ["Unlimited cards", "Custom themes & QR", "Full CRM pipeline", "AI bio & lead scoring"],
     cta: "Go Pro",
     featured: true,
@@ -177,7 +177,7 @@ const PRICING = [
   {
     name: "Business",
     price: "$29",
-    period: "/mo",
+    period: "per month",
     features: ["Everything in Pro", "Team management", "Company directory", "Team analytics"],
     cta: "Start trial",
   },

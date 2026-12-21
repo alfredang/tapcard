@@ -14,6 +14,12 @@ const nextConfig: NextConfig = {
     // Allow remote avatars/logos pasted as URLs in the builder.
     remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
+  async redirects() {
+    // The pricing cards' "/mo" label was serialised into the RSC payload as a
+    // bare string; Googlebot read it as a link and reported /mo as "Not found
+    // (404)". The label now reads "per month"; this catches the old URL. 2026-12-21.
+    return [{ source: "/mo", destination: "/", permanent: true }];
+  },
   async headers() {
     // Search Console listed fonts, icons and the manifest as "Crawled -
     // currently not indexed" on the tertiaryinfotech.com domain property.
