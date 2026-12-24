@@ -19,7 +19,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { relativeTime } from "@/lib/utils";
 import { analyticsSummary } from "@/lib/analytics-summary";
 
-export const metadata = { title: "Dashboard — Tapcard" };
+export const metadata = { title: "Dashboard" };
 
 export default async function DashboardPage() {
   const user = await requireUser();

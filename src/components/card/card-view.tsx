@@ -309,7 +309,7 @@ export function CardView({
           style={{ color: accent }}
           className="font-semibold hover:underline"
         >
-          Tapcard
+          LahLah Card
         </a>
       </div>
     </div>

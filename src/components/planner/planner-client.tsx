@@ -106,7 +106,7 @@ function downloadIcs(a: Appointment) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Tapcard//Planner//EN",
+    "PRODID:-//LahLah Card//Planner//EN",
     "BEGIN:VEVENT",
     `UID:${a.id}@tapcard`,
     `DTSTAMP:${stamp(new Date().toISOString())}`,
@@ -229,7 +229,7 @@ export function PlannerClient({
         <div>
           <h1 className="text-2xl font-bold">Planner</h1>
           <p className="text-sm text-muted-foreground">
-            Your appointments and tasks, in one place — synced with your Tapcard app.
+            Your appointments and tasks, in one place — synced with your LahLah Card app.
           </p>
         </div>
         <div className="relative">

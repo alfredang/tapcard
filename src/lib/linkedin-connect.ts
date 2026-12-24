@@ -9,7 +9,7 @@ import { importLinkedInPhotoToCard } from "@/lib/linkedin-photo";
 //   1. The app POSTs /api/mobile/linkedin/connect { cardId } (bearer token) and
 //      gets LinkedIn's sign-in URL back.
 //   2. It opens that URL in the system sign-in sheet (ASWebAuthenticationSession
-//      / Custom Tab). The person approves Tapcard in LinkedIn: one tap when
+//      / Custom Tab). The person approves LahLah Card in LinkedIn: one tap when
 //      they're already signed in to LinkedIn in the browser.
 //   3. LinkedIn returns to /api/mobile/linkedin/callback, which links LinkedIn
 //      to the account (the same Account row the web's LinkedIn sign-in makes),
@@ -117,7 +117,7 @@ export async function finishLinkedInConnect(
     select: { userId: true },
   });
   if (existing && existing.userId !== userId) {
-    return "That LinkedIn account is connected to a different Tapcard account.";
+    return "That LinkedIn account is connected to a different LahLah Card account.";
   }
   await prisma.account.upsert({
     where: { provider_providerAccountId: { provider: "linkedin", providerAccountId: profile.sub } },

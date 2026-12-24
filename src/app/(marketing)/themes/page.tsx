@@ -7,9 +7,9 @@ import { THEME_LIST } from "@/lib/themes";
 import { demoPersonas } from "@/lib/demo-card";
 
 export const metadata: Metadata = {
-  title: "Card themes — Tapcard",
+  title: "Card themes",
   description:
-    "Browse all Tapcard card themes — 20 designs from boardroom Corporate to vivid Sunset, each with its own palette, banner and button style.",
+    "Browse all LahLah Card card themes — 20 designs from boardroom Corporate to vivid Sunset, each with its own palette, banner and button style.",
 };
 
 /**

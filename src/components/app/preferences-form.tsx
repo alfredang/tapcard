@@ -156,7 +156,7 @@ export function PreferencesForm({ initial }: { initial: UserPrefs }) {
       </div>
 
       <p className="text-muted-foreground flex items-center gap-1.5 text-xs">
-        <Smartphone className="h-3.5 w-3.5" /> Also in the Tapcard iOS app under
+        <Smartphone className="h-3.5 w-3.5" /> Also in the LahLah Card iOS app under
         Settings — changes sync both ways.
       </p>
     </div>

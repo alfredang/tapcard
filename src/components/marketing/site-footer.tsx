@@ -25,7 +25,7 @@ export function SiteFooter() {
         {/* Brand */}
         <div className="lg:pr-6">
           <span className="text-background text-lg font-bold tracking-tight">
-            Tapcard
+            LahLah Card
           </span>
           <p className="mt-3 text-sm leading-relaxed">
             Smart digital business cards with a built-in CRM. Share by QR code,
@@ -35,7 +35,7 @@ export function SiteFooter() {
             href={APP_STORE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Download Tertiary Tapcard on the App Store"
+            aria-label="Download LahLah Card on the App Store"
             className="focus-visible:outline-background mt-5 inline-flex h-11 items-center gap-2 rounded-lg bg-black px-3.5 text-left text-white ring-1 ring-white/20 transition hover:bg-zinc-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             <Apple className="h-6 w-6 shrink-0" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function SiteFooter() {
 
       <div className="border-background/15 border-t">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Tapcard. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} LahLah Card. All rights reserved.</p>
           <p>
             Powered by{" "}
             <a

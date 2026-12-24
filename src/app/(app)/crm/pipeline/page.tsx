@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { PipelineBoard } from "@/components/crm/pipeline-board";
 
-export const metadata = { title: "Pipeline — Tapcard" };
+export const metadata = { title: "Pipeline" };
 
 export default async function PipelinePage() {
   const user = await requireUser();

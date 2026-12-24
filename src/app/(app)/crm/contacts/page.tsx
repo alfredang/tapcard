@@ -4,7 +4,7 @@ import { getUserPrefs } from "@/lib/user-prefs";
 import { cardImageInclude, withCardImageAt } from "@/lib/contact-card-image";
 import { ContactsClient } from "@/components/crm/contacts-client";
 
-export const metadata = { title: "Contacts — Tapcard" };
+export const metadata = { title: "Contacts" };
 
 export default async function ContactsPage() {
   const user = await requireUser();

@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { PlannerClient } from "@/components/planner/planner-client";
 
-export const metadata = { title: "Planner — Tapcard" };
+export const metadata = { title: "Planner" };
 
 export default async function PlannerPage() {
   const user = await requireUser();

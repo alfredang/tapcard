@@ -3,7 +3,7 @@ import { requireUser } from "@/lib/session";
 import { Sidebar } from "@/components/app/sidebar";
 import { MobileTabBar } from "@/components/app/mobile-tab-bar";
 
-// Mobile-first: on iPhone, Safari shows its native "Open in the Tapcard app"
+// Mobile-first: on iPhone, Safari shows its native "Open in the LahLah Card app"
 // banner, since the app is the primary place to manage a card.
 export const metadata: Metadata = {
   itunes: { appId: "6780261599" },

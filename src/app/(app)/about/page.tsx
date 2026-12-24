@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/app/page-header";
 import { FeedbackForm } from "@/components/app/feedback-form";
 
-export const metadata = { title: "About — Tapcard" };
+export const metadata = { title: "About" };
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/tertiary-tapcard/id6780261599";
 
@@ -12,23 +12,23 @@ const APP_STORE_URL = "https://apps.apple.com/us/app/tertiary-tapcard/id67802615
 export default function AboutPage() {
   const links = [
     { href: "https://www.tertiaryinfotech.com", label: "tertiaryinfotech.com", icon: Globe, external: true },
-    { href: APP_STORE_URL, label: "Tapcard on the App Store", icon: Smartphone, external: true },
+    { href: APP_STORE_URL, label: "LahLah Card on the App Store", icon: Smartphone, external: true },
     { href: "/help", label: "Help & Support", icon: HelpCircle, external: false },
     { href: "/privacy", label: "Privacy Policy", icon: Shield, external: false },
   ];
 
   return (
     <div>
-      <PageHeader title="About" description="What Tapcard is, and a line to the team behind it." />
+      <PageHeader title="About" description="What LahLah Card is, and a line to the team behind it." />
 
       <div className="grid gap-5 lg:grid-cols-2">
         <Card className="p-6">
           <div className="mb-3 flex items-center gap-2">
             <Info className="text-primary h-4 w-4" />
-            <h2 className="font-semibold">About Tapcard</h2>
+            <h2 className="font-semibold">About LahLah Card</h2>
           </div>
           <p className="text-muted-foreground text-sm leading-relaxed">
-            Tapcard turns any paper business card into a live digital card. Scan a card in the app
+            LahLah Card turns any paper business card into a live digital card. Scan a card in the app
             and it&apos;s read on your phone; review the details, pick one of 20 illustrated designs,
             and publish a shareable page with its own link and QR code. Capture leads from people
             who view it, keep contacts, categories and follow-ups organised in the built-in planner,

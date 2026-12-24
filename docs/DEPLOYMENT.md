@@ -43,7 +43,7 @@ carries over from your machine.
    While it's in *Testing*, only manually-listed test users can sign in (100 max);
    everyone else is blocked. Basic sign-in scopes (`openid`, `email`, `profile`)
    are non-sensitive, so publishing is instant with no Google review.
-3. Confirm the consent screen reads **"Sign in to Tapcard"**.
+3. Confirm the consent screen reads **"Sign in to LahLah Card"** (Google Auth Platform → Branding → App name; it was "Tapcard" before the December 2026 rename).
 
 > If you later enable the Google Calendar integration (`googleCalRefresh` in the
 > schema), Calendar is a *sensitive* scope and does require Google verification,

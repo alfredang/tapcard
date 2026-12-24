@@ -4,7 +4,7 @@ import { prisma } from "@/lib/db";
 import { getMobileUserId } from "@/lib/mobile-auth";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile account deletion — used by the native Tapcard apps.
+// Mobile account deletion — used by the native LahLah Card apps.
 //
 // Apple App Store Guideline 5.1.1(v) requires any app that supports account
 // creation to also let users initiate account *deletion* from within the app.

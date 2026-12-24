@@ -3,7 +3,7 @@ import { ArrowLeft } from "lucide-react";
 
 export const metadata = {
   title: "Privacy Policy",
-  description: "How Tapcard collects, uses, and protects your information.",
+  description: "How LahLah Card collects, uses, and protects your information.",
 };
 
 const UPDATED = "4 December 2026";
@@ -31,7 +31,7 @@ const APP_DATA: [string, string, string][] = [
     "Your bio, notes, tasks and appointments",
     "App functionality",
   ],
-  ["Identifiers", "Your Tapcard account ID", "App functionality"],
+  ["Identifiers", "Your LahLah Card account ID", "App functionality"],
 ];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
@@ -51,7 +51,7 @@ export default function PrivacyPage() {
           href="/"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Tapcard
+          <ArrowLeft className="h-4 w-4" /> Back to LahLah Card
         </Link>
 
         <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">Privacy Policy</h1>
@@ -59,17 +59,17 @@ export default function PrivacyPage() {
 
         <div className="mt-8 space-y-8 text-sm leading-relaxed text-muted-foreground">
           <p>
-            Tapcard (&ldquo;Tapcard&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides a digital
+            LahLah Card (&ldquo;LahLah Card&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides a digital
             business card app and website that let you create, share, and manage smart contact
             cards. This Privacy Policy explains what information we collect, how we use it, and the
-            choices you have. It covers the Tapcard website (tapcard.tertiaryinfotech.com) and the
-            Tapcard apps for iPhone and Android. By using Tapcard you agree to the practices
+            choices you have. It covers the LahLah Card website (tapcard.tertiaryinfotech.com) and the
+            LahLah Card apps for iPhone and Android. By using LahLah Card you agree to the practices
             described here.
           </p>
 
           <Section title="Who we are">
             <p>
-              Tapcard is operated by{" "}
+              LahLah Card is operated by{" "}
               <span className="text-foreground">Tertiary Infotech Academy Pte Ltd</span> (UEN
               201200696W), Singapore. We handle personal data in line with Singapore&rsquo;s
               Personal Data Protection Act (PDPA). You can reach us at{" "}
@@ -128,7 +128,7 @@ export default function PrivacyPage() {
           <Section title="Data the apps collect, at a glance">
             <p>
               This is the same summary as the App Privacy section of our App Store listing. All of
-              it is linked to your account, used only to run Tapcard for you, and never used to
+              it is linked to your account, used only to run LahLah Card for you, and never used to
               track you.
             </p>
             <div className="overflow-x-auto">
@@ -189,7 +189,7 @@ export default function PrivacyPage() {
               responsible for having a reason to keep them, such as a business introduction. We
               store those contacts only for you, use them only to provide the service to you, and
               never sell them or use them to contact the people concerned. If your details were
-              saved by a Tapcard user and you want them removed, email us and we will help.
+              saved by a LahLah Card user and you want them removed, email us and we will help.
             </p>
           </Section>
 
@@ -230,7 +230,7 @@ export default function PrivacyPage() {
               </li>
               <li>
                 <span className="text-foreground">Legal reasons</span> — when required by law or to
-                protect the rights, safety, and security of Tapcard and its users.
+                protect the rights, safety, and security of LahLah Card and its users.
               </li>
             </ul>
           </Section>
@@ -265,7 +265,7 @@ export default function PrivacyPage() {
 
           <Section title="Children&rsquo;s privacy">
             <p>
-              Tapcard is not intended for children under 13 (or the minimum age required in your
+              LahLah Card is not intended for children under 13 (or the minimum age required in your
               country), and we do not knowingly collect information from them.
             </p>
           </Section>

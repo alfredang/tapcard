@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/app/page-header";
 import { StatCard } from "@/components/app/stat-card";
 import { EmptyState } from "@/components/ui/empty-state";
 
-export const metadata = { title: "Analytics — Tapcard" };
+export const metadata = { title: "Analytics" };
 
 // The same numbers as the apps' Analytics screen (src/lib/analytics-summary.ts):
 // views and taps on your cards, leads (everyone in the Leads list, however
@@ -38,7 +38,7 @@ export default async function AnalyticsPage() {
     <div>
       <PageHeader
         title="Analytics"
-        description="Views, taps and the people your cards bring in — the same numbers as the Tapcard app."
+        description="Views, taps and the people your cards bring in — the same numbers as the LahLah Card app."
       />
 
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">

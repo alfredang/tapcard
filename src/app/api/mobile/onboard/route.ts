@@ -7,7 +7,7 @@ import { rateLimit, clientIp, tooManyRequests } from "@/lib/rate-limit";
 import { getMobileUserId } from "@/lib/mobile-auth";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile onboarding — used by the native iOS "Tapcard" app.
+// Mobile onboarding — used by the native iOS "LahLah Card" app.
 //
 // A single unauthenticated (optionally shared-key gated) call that:
 //   1. finds or creates the user account for the scanned email,

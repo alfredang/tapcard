@@ -468,7 +468,7 @@ export function ContactsClient({
             <EmptyState
               icon={Users}
               title="No contacts yet"
-              description="Add contacts manually, scan cards in the Tapcard app, or convert captured leads."
+              description="Add contacts manually, scan cards in the LahLah Card app, or convert captured leads."
               action={
                 <Button onClick={() => openForm(EMPTY)}>
                   <Plus className="h-4 w-4" /> Add your first contact

@@ -13,7 +13,6 @@ import {
   CalendarDays,
   Settings,
   Info,
-  Sparkles,
   LogOut,
   Menu,
   X,
@@ -72,10 +71,9 @@ export function Sidebar({
       {/* Mobile top bar */}
       <div className="sticky top-0 z-40 flex h-14 items-center justify-between border-b border-border bg-background/80 px-4 backdrop-blur lg:hidden">
         <Link href="/dashboard" className="flex items-center gap-2 font-bold">
-          <span className="gradient-primary flex h-7 w-7 items-center justify-center rounded-lg">
-            <Sparkles className="h-4 w-4 text-white" />
-          </span>
-          <span className="gradient-text">Tapcard</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand-icon.png" alt="" className="h-7 w-7 rounded-lg" />
+          <span className="gradient-text">LahLah Card</span>
         </Link>
         <div className="flex items-center gap-1">
           <ThemeToggle />
@@ -103,10 +101,9 @@ export function Sidebar({
           href="/dashboard"
           className="mb-6 hidden items-center gap-2 px-1 font-bold lg:flex"
         >
-          <span className="gradient-primary flex h-8 w-8 items-center justify-center rounded-lg">
-            <Sparkles className="h-4.5 w-4.5 text-white" />
-          </span>
-          <span className="gradient-text text-lg">Tapcard</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand-icon.png" alt="" className="h-8 w-8 rounded-lg" />
+          <span className="gradient-text text-lg">LahLah Card</span>
         </Link>
 
         {nav}

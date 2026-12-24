@@ -20,8 +20,8 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2 font-bold">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/brand-icon.png" alt="Tapcard" className="h-8 w-8 rounded-lg" />
-          <span className="gradient-text text-lg">Tapcard</span>
+          <img src="/brand-icon.png" alt="LahLah Card" className="h-8 w-8 rounded-lg" />
+          <span className="gradient-text text-lg">LahLah Card</span>
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">

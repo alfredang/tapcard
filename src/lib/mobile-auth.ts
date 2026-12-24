@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Mobile token auth (HS256 JWT), used by the native Tapcard apps.
+// Mobile token auth (HS256 JWT), used by the native LahLah Card apps.
 //
 // The web app authenticates via Auth.js session cookies, which a native app
 // can't hold. These helpers issue and verify a compact, self-contained bearer

@@ -16,8 +16,8 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Tapcard - Smart Digital Business Cards with a Built-in CRM",
-    template: "%s | Tapcard",
+    default: "LahLah Card - Smart Digital Business Cards with a Built-in CRM",
+    template: "%s | LahLah Card",
   },
   description: DESCRIPTION,
   keywords: [
@@ -35,14 +35,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Tapcard",
-    title: "Tapcard - Smart Digital Business Cards with a Built-in CRM",
+    siteName: "LahLah Card",
+    title: "LahLah Card - Smart Digital Business Cards with a Built-in CRM",
     description: DESCRIPTION,
-    images: [{ url: "/screenshot.png", width: 1200, height: 630, alt: "Tapcard" }],
+    images: [{ url: "/screenshot.png", width: 1200, height: 630, alt: "LahLah Card" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tapcard - Smart Digital Business Cards with a Built-in CRM",
+    title: "LahLah Card - Smart Digital Business Cards with a Built-in CRM",
     description: DESCRIPTION,
     images: ["/screenshot.png"],
   },

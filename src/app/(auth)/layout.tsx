@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
 
 export default function AuthLayout({
   children,
@@ -13,14 +12,13 @@ export default function AuthLayout({
         href="/"
         className="mb-8 flex items-center gap-2 text-lg font-bold"
       >
-        <span className="gradient-primary flex h-9 w-9 items-center justify-center rounded-lg">
-          <Sparkles className="h-5 w-5 text-white" />
-        </span>
-        <span className="gradient-text">Tapcard</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/brand-icon.png" alt="" className="h-9 w-9 rounded-lg" />
+        <span className="gradient-text">LahLah Card</span>
       </Link>
       <div className="relative w-full max-w-md">{children}</div>
       <p className="mt-8 text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Tapcard. All rights reserved.
+        © {new Date().getFullYear()} LahLah Card. All rights reserved.
       </p>
     </div>
   );

@@ -23,7 +23,8 @@ import { THEME_LIST } from "@/lib/themes";
 import { demoCard, demoPersonas } from "@/lib/demo-card";
 
 export const metadata = {
-  title: "Digital Business Cards with a Built-in CRM",
+  // Absolute, so the brand leads instead of following the "%s | LahLah Card" template.
+  title: { absolute: "LahLah Card - Digital Business Cards with a Built-in CRM" },
   description:
     "Replace paper business cards with smart digital cards. Share by QR code, save to contacts, capture leads and manage your pipeline. Free plan, no app required.",
   alternates: { canonical: "/" },
@@ -35,7 +36,7 @@ const JSON_LD = {
   "@graph": [
     {
       "@type": "SoftwareApplication",
-      name: "Tapcard",
+      name: "LahLah Card",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS",
       url: "https://tapcard.tertiaryinfotech.com",
@@ -74,7 +75,7 @@ const JSON_LD = {
         },
         {
           "@type": "Question",
-          name: "Is Tapcard free?",
+          name: "Is LahLah Card free?",
           acceptedAnswer: {
             "@type": "Answer",
             text: "Yes. The free plan includes one digital card, QR code sharing, a lead capture form and basic analytics, with no card required.",
@@ -244,7 +245,7 @@ export default function LandingPage() {
         <SectionHeading
           eyebrow="Everything you need"
           title="One platform, end to end"
-          subtitle="From the first tap to a closed deal. Tapcard handles sharing, capture and CRM."
+          subtitle="From the first tap to a closed deal. LahLah Card handles sharing, capture and CRM."
         />
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
@@ -409,7 +410,7 @@ export default function LandingPage() {
               Ready to ditch paper for good?
             </h2>
             <p className="mt-4 max-w-md text-muted-foreground">
-              Book a demo and we&apos;ll show you how Tapcard turns every
+              Book a demo and we&apos;ll show you how LahLah Card turns every
               introduction into a tracked, nurtured relationship.
             </p>
             <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">

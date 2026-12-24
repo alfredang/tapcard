@@ -130,7 +130,7 @@ export function CategoryManager({
     <Modal open={open} onClose={onClose} title="Categories">
       <p className="text-muted-foreground mb-3 text-sm">
         Rename, reorder or delete a category. Changes apply to every contact in it, here and in the
-        Tapcard app.
+        LahLah Card app.
       </p>
       <ul className="divide-border border-border divide-y rounded-lg border" aria-busy={working}>
         {tags.map((tag, i) => (

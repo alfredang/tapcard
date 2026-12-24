@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowLeft, Mail } from "lucide-react";
 
 export const metadata = {
-  title: "Help & Support — Tapcard",
-  description: "Guides and answers for using Tapcard digital business cards.",
+  title: "Help & Support",
+  description: "Guides and answers for using LahLah Card digital business cards.",
 };
 
 // TODO(Amanda): set this to your real support address.
@@ -26,12 +26,12 @@ export default function HelpPage() {
           href="/"
           className="inline-flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
         >
-          <ArrowLeft className="h-4 w-4" /> Back to Tapcard
+          <ArrowLeft className="h-4 w-4" /> Back to LahLah Card
         </Link>
 
         <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">Help &amp; Support</h1>
         <p className="mt-2 text-sm text-muted-foreground">
-          Everything you need to get the most out of your Tapcard.
+          Everything you need to get the most out of your LahLah Card.
         </p>
 
         {/* Getting started */}
@@ -63,7 +63,7 @@ export default function HelpPage() {
             />
             <Faq
               q="How do I scan someone else's card?"
-              a="Tap Scan on the app's home screen and point your camera at a paper business card or a QR code. Tapcard reads the details so you can save them as a contact."
+              a="Tap Scan on the app's home screen and point your camera at a paper business card or a QR code. LahLah Card reads the details so you can save them as a contact."
             />
             <Faq
               q="Does my data sync across devices?"

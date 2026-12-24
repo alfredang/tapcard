@@ -48,7 +48,7 @@ export async function POST(req: Request) {
   if (!limited.ok) return tooManyRequests(limited.retryAfterSec);
 
   // Fail closed. With no configured audience we cannot tell an ID token minted
-  // for Tapcard from one minted for any other Google app — and accepting the
+  // for LahLah Card from one minted for any other Google app — and accepting the
   // latter would let anyone sign in as any Google user.
   const aud = audiences();
   if (!aud.length) {

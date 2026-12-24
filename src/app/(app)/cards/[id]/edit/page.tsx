@@ -5,7 +5,7 @@ import { CardBuilder } from "@/components/builder/card-builder";
 import { getUserPrefs } from "@/lib/user-prefs";
 import { enabledOAuth } from "@/auth";
 
-export const metadata = { title: "Edit Card — Tapcard" };
+export const metadata = { title: "Edit Card" };
 
 export default async function EditCardPage({
   params,

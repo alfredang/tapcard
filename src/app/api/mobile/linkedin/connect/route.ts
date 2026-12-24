@@ -14,7 +14,7 @@ export async function POST(req: Request) {
   if (!userId) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   if (!linkedinConfigured()) {
     return NextResponse.json(
-      { error: "LinkedIn photos aren't switched on for Tapcard yet.", configured: false },
+      { error: "LinkedIn photos aren't switched on for LahLah Card yet.", configured: false },
       { status: 503 },
     );
   }

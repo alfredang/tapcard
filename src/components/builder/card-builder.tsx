@@ -325,7 +325,7 @@ export function CardBuilder({
       // next poll reads the card again.
       if (gen !== saveGen.current) return;
       if (applyServer(card)) {
-        toast.info("Updated with changes from the Tapcard app");
+        toast.info("Updated with changes from the LahLah Card app");
       }
     } catch {
       /* offline — try again on the next poll */

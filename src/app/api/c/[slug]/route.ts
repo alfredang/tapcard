@@ -5,7 +5,7 @@ import { rateLimit, clientIp } from "@/lib/rate-limit";
 type Ctx = { params: Promise<{ slug: string }> };
 
 // Public endpoint: return a published card's details as JSON, keyed by slug.
-// Used by the mobile app when it scans another person's Tapcard QR/link, so it
+// Used by the mobile app when it scans another person's LahLah Card QR/link, so it
 // can pull the full contact into the review screen. Records a QR_SCAN event.
 export async function GET(req: Request, { params }: Ctx) {
   const { slug } = await params;

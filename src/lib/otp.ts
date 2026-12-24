@@ -63,13 +63,13 @@ async function deliverOtp(email: string, code: string) {
   //   smtp://user:pass@smtp.gmail.com:587   (Gmail app password)
   //   smtp://resend:re_xxx@smtp.resend.com:587
   const transport = nodemailer.createTransport(process.env.EMAIL_SERVER);
-  const from = process.env.EMAIL_FROM ?? "Tapcard <no-reply@tapcard.tertiaryinfotech.com>";
+  const from = process.env.EMAIL_FROM ?? "LahLah Card <no-reply@tapcard.tertiaryinfotech.com>";
 
   await transport.sendMail({
     to: email,
     from,
-    subject: `${code} is your Tapcard code`,
-    text: `Your Tapcard verification code is ${code}. It expires in 10 minutes.\n\nIf you didn't request this, you can ignore this email.`,
+    subject: `${code} is your LahLah Card code`,
+    text: `Your LahLah Card verification code is ${code}. It expires in 10 minutes.\n\nIf you didn't request this, you can ignore this email.`,
     html: otpEmailHtml(code),
   });
 }
@@ -80,7 +80,7 @@ function otpEmailHtml(code: string): string {
   <div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:440px;margin:0 auto;padding:32px 24px;color:#111114">
     <h1 style="font-size:20px;margin:0 0 8px">Verify your email</h1>
     <p style="font-size:14px;line-height:20px;color:#6b7280;margin:0 0 24px">
-      Enter this code in the Tapcard app to sign in. It expires in 10 minutes.
+      Enter this code in the LahLah Card app to sign in. It expires in 10 minutes.
     </p>
     <div style="font-size:34px;font-weight:700;letter-spacing:8px;text-align:center;padding:18px;background:#f4f4f5;border-radius:12px;color:#111114">
       ${code}

@@ -9,7 +9,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { cardCompleteness } from "@/lib/card";
 import { appUrl } from "@/lib/utils";
 
-export const metadata = { title: "My Cards — Tapcard" };
+export const metadata = { title: "My Cards" };
 
 export default async function CardsPage() {
   const user = await requireUser();

@@ -9,14 +9,14 @@ import { Input, Label, Textarea } from "@/components/ui/input";
 // mail app — the same two routes as the iOS app's About tab (1.7.0).
 const SUPPORT_WHATSAPP = "6588666375";
 const SUPPORT_EMAIL = "enquiry@tertiaryinfotech.com";
-const SIGNATURE = "— Tapcard web";
+const SIGNATURE = "— LahLah Card web";
 
 export function FeedbackForm() {
   const [title, setTitle] = useState("");
   const [message, setMessage] = useState("");
   const [sentVia, setSentVia] = useState<string | null>(null);
 
-  const subject = title.trim() ? `Tapcard feedback: ${title.trim()}` : "Tapcard feedback";
+  const subject = title.trim() ? `LahLah Card feedback: ${title.trim()}` : "LahLah Card feedback";
   const canSend = message.trim().length > 0;
   const whatsapp = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encodeURIComponent(
     `${subject}\n\n${message.trim()}\n\n${SIGNATURE}`,

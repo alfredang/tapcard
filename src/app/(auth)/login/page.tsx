@@ -2,7 +2,7 @@ import { enabledOAuth } from "@/auth";
 import { AuthForm } from "@/components/auth/auth-form";
 
 export const metadata = {
-  title: "Sign in — Tapcard",
+  title: "Sign in",
   robots: { index: false, follow: true },
 };
 

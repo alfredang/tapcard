@@ -2,7 +2,7 @@
 
 How to get the "Continue with Google" button live on `/login` and `/register`.
 
-Tapcard is passwordless: Google SSO and one-time email codes are the only two ways in.
+LahLah Card is passwordless: Google SSO and one-time email codes are the only two ways in.
 The Google button is **hidden until credentials exist** — `src/auth.ts` only registers the
 provider when `GOOGLE_CLIENT_ID` *and* `GOOGLE_CLIENT_SECRET` are both set. That's
 deliberate: a button with no credentials behind it renders fine and then errors on click.
@@ -47,7 +47,7 @@ client still fails.
 - **Internal** — only accounts in your Google Workspace org can sign in. Best while you're
   building, if everyone testing has a `@tertiaryinfotech.com` account.
 - **External + Testing** — only accounts on the **Test users** list can sign in. Everyone
-  else gets *"Access blocked: Tapcard has not completed the Google verification process."*
+  else gets *"Access blocked: <app name> has not completed the Google verification process."*
   Add each tester's Gmail address here.
 - **External + In production** — anyone with a Google account. Required for real users.
   Basic sign-in scopes (`openid`, `email`, `profile`) are non-sensitive, so publishing

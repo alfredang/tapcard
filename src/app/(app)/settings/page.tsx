@@ -8,7 +8,7 @@ import { initials } from "@/lib/utils";
 import { PreferencesForm } from "@/components/app/preferences-form";
 import { getUserPrefs } from "@/lib/user-prefs";
 
-export const metadata = { title: "Settings — Tapcard" };
+export const metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
   const user = await requireUser();

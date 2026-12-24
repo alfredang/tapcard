@@ -1,6 +1,6 @@
 <div align="center">
 
-# Tapcard — Digital Business Cards + CRM
+# LahLah Card — Digital Business Cards + CRM
 
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org)
 [![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)](https://react.dev)
@@ -17,7 +17,7 @@
 **Replace paper business cards with smart digital cards.**
 Create, share, capture leads, and manage customer relationships — all in one platform.
 
-[Live Site](https://tapcard.tertiaryinfotech.com/) · [Download on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599) · [Report Bug](https://github.com/alfredang/tapcard/issues) · [Request Feature](https://github.com/alfredang/tapcard/issues)
+[Live Site](https://tapcard.tertiaryinfotech.com/) · [Download on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599) · [Report Bug](https://github.com/alfredang/lahlahcard/issues) · [Request Feature](https://github.com/alfredang/lahlahcard/issues)
 
 </div>
 
@@ -31,7 +31,7 @@ Create, share, capture leads, and manage customer relationships — all in one p
 
 ## About
 
-**Tapcard** is a modern, mobile-first digital business card platform with an integrated CRM — a
+**LahLah Card** is a modern, mobile-first digital business card platform with an integrated CRM — a
 production-ready alternative to Blinq and CLDY. Its core promise: **publish a professional digital
 business card in under two minutes**, then turn every introduction into a tracked, nurtured
 relationship.
@@ -49,11 +49,11 @@ relationship.
 | 🎯  | **Lead capture**     | Visitors leave their details straight from your card — leads flow into the CRM.                                          |
 | 📊  | **CRM**              | Contacts with categories (filter bar + manager: add, rename, reorder, delete), Company / Reach them / Opportunities sections, Call · WhatsApp · Email buttons, the scanned business-card photo (stored with the account, shared by web, iOS and Android), duplicate detection that merges a re-scan or a lead into the existing contact, CSV export, leads inbox, and a drag-and-drop Kanban sales pipeline (7 stages). |
 | 📲  | **Mobile-first**     | The iOS and Android apps are the primary experience; on phones the web app uses the same bottom tabs (Home · Cards · Contacts · Planner · Settings) and Safari offers the App Store app. |
-| 🍎  | **iOS app**          | Tertiary Tapcard on the App Store — scan your own paper card or other people's into Contacts (single-shot, Apple Intelligence parsing), Apple/Google sign-in, QR sharing.                                                         |
-| 🤖  | **Android app**      | Native Jetpack Compose companion ([tapcardapp_android](https://github.com/alfredang/tapcardapp_android)) — same synced settings, QR modes and 20 designs. |
+| 🍎  | **iOS app**          | LahLah Card on the App Store — scan your own paper card or other people's into Contacts (single-shot, Apple Intelligence parsing), Apple/Google sign-in, QR sharing.                                                         |
+| 🤖  | **Android app**      | Native Jetpack Compose companion ([lahlahcardapp_android](https://github.com/alfredang/lahlahcardapp_android)) — same synced settings, QR modes and 20 designs. |
 | 🤖  | **AI**               | Bio / about generation and lead scoring via the **Claude Agent SDK** (subscription — no API key).                        |
 | 📈  | **Analytics**        | Views, taps, leads (every Lead row) and contacts, overall and for the last 30 days, with an engagement breakdown; the web page and the apps read one summary (`src/lib/analytics-summary.ts`). |
-| 💡  | **About & feedback** | `/about` and the apps' About tab: what Tapcard is, links, and a feedback form sent by WhatsApp or email. |
+| 💡  | **About & feedback** | `/about` and the apps' About tab: what LahLah Card is, links, and a feedback form sent by WhatsApp or email. |
 | 🔐  | **Auth**             | Email + password, one-time email codes, and Google SSO. (Microsoft / LinkedIn SSO auto-enable when configured.) |
 | 🛡️  | **Privacy**          | [Privacy policy](https://tapcard.tertiaryinfotech.com/privacy) (PDPA) with an at-a-glance table matching the App Store privacy label; account deletion removes cards, contacts, leads, deals, tasks and appointments. |
 
@@ -61,7 +61,7 @@ relationship.
 
 ## Live Site
 
-Tapcard is live in production:
+LahLah Card is live in production:
 
 **[tapcard.tertiaryinfotech.com](https://tapcard.tertiaryinfotech.com/)**
 
@@ -69,9 +69,9 @@ Tapcard is live in production:
 
 ## iOS App
 
-Tertiary Tapcard is now available on the App Store:
+LahLah Card is now available on the App Store:
 
-[Download Tertiary Tapcard on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599)
+[Download LahLah Card on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599)
 
 ---
 
@@ -121,7 +121,7 @@ Tertiary Tapcard is now available on the App Store:
 ## Project Structure
 
 ```
-tapcard/
+lahlahcard/
 ├── prisma/
 │   ├── schema.prisma          # full data model (cards, CRM, analytics, teams)
 │   └── seed.ts                # demo account + sample data
@@ -153,8 +153,8 @@ tapcard/
 
 ```bash
 # 1. Clone
-git clone https://github.com/alfredang/tapcard.git
-cd tapcard
+git clone https://github.com/alfredang/lahlahcard.git
+cd lahlahcard
 
 # 2. Install
 npm install
@@ -273,7 +273,7 @@ Contributions are welcome!
 4. Push the branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
-For questions and ideas, open an [issue](https://github.com/alfredang/tapcard/issues).
+For questions and ideas, open an [issue](https://github.com/alfredang/lahlahcard/issues).
 
 ---
 
