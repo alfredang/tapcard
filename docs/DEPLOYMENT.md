@@ -32,6 +32,13 @@ carries over from your machine.
 > generated from this value by `appUrl()`, so if it's wrong, cards that are
 > already printed and in people's wallets point somewhere dead.
 
+### Renaming the GitHub repo
+
+Coolify deploys from a manual GitHub webhook and matches each push by the repo's full name. After a rename
+the webhook still answers 200, but its body says "No matching application" and nothing deploys (seen
+24 December 2026). In Coolify → the app → Configuration → Git Source, set the repository to the new
+`alfredang/<name>` and save, then push and check that the site changed.
+
 ## 2. Google sign-in
 
 1. **Redirect URI registered.** In the `Tapcard` Google Cloud project → Google

@@ -17,7 +17,7 @@
 **Replace paper business cards with smart digital cards.**
 Create, share, capture leads, and manage customer relationships — all in one platform.
 
-[Live Site](https://tapcard.tertiaryinfotech.com/) · [Download on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599) · [Report Bug](https://github.com/alfredang/lahlahcard/issues) · [Request Feature](https://github.com/alfredang/lahlahcard/issues)
+[Live Site](https://tapcard.tertiaryinfotech.com/) · [Download on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599) · [Report Bug](https://github.com/alfredang/tapcard/issues) · [Request Feature](https://github.com/alfredang/tapcard/issues)
 
 </div>
 
@@ -121,7 +121,7 @@ LahLah Card is now available on the App Store:
 ## Project Structure
 
 ```
-lahlahcard/
+tapcard/
 ├── prisma/
 │   ├── schema.prisma          # full data model (cards, CRM, analytics, teams)
 │   └── seed.ts                # demo account + sample data
@@ -153,8 +153,8 @@ lahlahcard/
 
 ```bash
 # 1. Clone
-git clone https://github.com/alfredang/lahlahcard.git
-cd lahlahcard
+git clone https://github.com/alfredang/tapcard.git
+cd tapcard
 
 # 2. Install
 npm install
@@ -273,7 +273,7 @@ Contributions are welcome!
 4. Push the branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
-For questions and ideas, open an [issue](https://github.com/alfredang/lahlahcard/issues).
+For questions and ideas, open an [issue](https://github.com/alfredang/tapcard/issues).
 
 ---
 
