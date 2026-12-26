@@ -62,7 +62,7 @@ export default function PrivacyPage() {
             LahLah Card (&ldquo;LahLah Card&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) provides a digital
             business card app and website that let you create, share, and manage smart contact
             cards. This Privacy Policy explains what information we collect, how we use it, and the
-            choices you have. It covers the LahLah Card website (tapcard.tertiaryinfotech.com) and the
+            choices you have. It covers the LahLah Card website (lahlahcard.tertiaryinfotech.com) and the
             LahLah Card apps for iPhone and Android. By using LahLah Card you agree to the practices
             described here.
           </p>

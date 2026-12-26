@@ -21,9 +21,10 @@ Covers the website only. Android and iOS need their own OAuth clients — see th
 | Application type | **Web application** |
 | Name | `tapcard-sociallogin` (internal label only — users never see it) |
 | Authorized JavaScript origins | *leave empty* |
-| Authorized redirect URIs | the two below |
+| Authorized redirect URIs | the three below (the `tapcard` one is the old address, still in use: see section 6) |
 
 ```
+https://lahlahcard.tertiaryinfotech.com/api/auth/callback/google
 https://tapcard.tertiaryinfotech.com/api/auth/callback/google
 http://localhost:3000/api/auth/callback/google
 ```
@@ -90,19 +91,23 @@ printed to the **server console** rather than emailed.
 Set the same two variables in your hosting environment (Coolify → the app → Environment
 Variables), then redeploy.
 
-While you're there, confirm `NEXT_PUBLIC_APP_URL` is `https://tapcard.tertiaryinfotech.com`.
+While you're there, confirm `NEXT_PUBLIC_APP_URL` is `https://lahlahcard.tertiaryinfotech.com`.
 Every public card link and QR code is built from it by `appUrl()` — if production inherited
 a local value, live cards point somewhere unreachable.
 
 `AUTH_SECRET` must also be set in production. Changing it invalidates every existing
 session and mobile bearer token.
 
-No `AUTH_URL` is needed: `src/auth.ts` sets `trustHost: true`, so Auth.js derives the
-callback URL from the request.
+`AUTH_URL` is `https://lahlahcard.tertiaryinfotech.com`.
+
+`AUTH_REDIRECT_PROXY_URL` is `https://tapcard.tertiaryinfotech.com/api/auth`. The site moved on
+26 December 2026 and only the old callback was registered with Google, so Google still returns to
+the old host and `next.config.ts` forwards that to the new one. Once the `lahlahcard` callback
+above is registered, delete this variable and redeploy.
 
 ## 7. Verify in production
 
-Open <https://tapcard.tertiaryinfotech.com/login>, sign in with Google, confirm you reach
+Open <https://lahlahcard.tertiaryinfotech.com/login>, sign in with Google, confirm you reach
 the dashboard.
 
 ---

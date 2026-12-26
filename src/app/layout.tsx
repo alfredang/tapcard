@@ -9,7 +9,7 @@ const sans = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const SITE_URL = "https://tapcard.tertiaryinfotech.com";
+const SITE_URL = "https://lahlahcard.tertiaryinfotech.com";
 const DESCRIPTION =
   "Create, share and track smart digital business cards with a built-in CRM. Share by QR code, save to contacts, capture leads and manage your pipeline. Free plan, no app required.";
 

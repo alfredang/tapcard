@@ -36,7 +36,7 @@ export function HeroCardShowcase() {
   }, []);
 
   useEffect(() => {
-    qrDataUrl("https://tapcard.tertiaryinfotech.com/c/jordan-avery?src=qr", {
+    qrDataUrl("https://lahlahcard.tertiaryinfotech.com/c/jordan-avery?src=qr", {
       dark: "#19112d",
       width: 480,
     }).then(setQr);

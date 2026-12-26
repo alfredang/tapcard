@@ -12,12 +12,12 @@
 [![Claude](https://img.shields.io/badge/AI-Claude%20Agent%20SDK-D97757?logo=anthropic&logoColor=white)](https://www.anthropic.com)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
 [![App Store](https://img.shields.io/badge/App%20Store-Available-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599)
-[![Live Demo](https://img.shields.io/badge/Live-tapcard.tertiaryinfotech.com-22C55E?logo=vercel&logoColor=white)](https://tapcard.tertiaryinfotech.com/)
+[![Live Demo](https://img.shields.io/badge/Live-lahlahcard.tertiaryinfotech.com-22C55E?logo=vercel&logoColor=white)](https://lahlahcard.tertiaryinfotech.com/)
 
 **Replace paper business cards with smart digital cards.**
 Create, share, capture leads, and manage customer relationships — all in one platform.
 
-[Live Site](https://tapcard.tertiaryinfotech.com/) · [Download on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599) · [Report Bug](https://github.com/alfredang/tapcard/issues) · [Request Feature](https://github.com/alfredang/tapcard/issues)
+[Live Site](https://lahlahcard.tertiaryinfotech.com/) · [Download on the App Store](https://apps.apple.com/us/app/tertiary-tapcard/id6780261599) · [Report Bug](https://github.com/alfredang/LahLahCard/issues) · [Request Feature](https://github.com/alfredang/LahLahCard/issues)
 
 </div>
 
@@ -55,7 +55,7 @@ relationship.
 | 📈  | **Analytics**        | Views, taps, leads (every Lead row) and contacts, overall and for the last 30 days, with an engagement breakdown; the web page and the apps read one summary (`src/lib/analytics-summary.ts`). |
 | 💡  | **About & feedback** | `/about` and the apps' About tab: what LahLah Card is, links, and a feedback form sent by WhatsApp or email. |
 | 🔐  | **Auth**             | Email + password, one-time email codes, and Google SSO. (Microsoft / LinkedIn SSO auto-enable when configured.) |
-| 🛡️  | **Privacy**          | [Privacy policy](https://tapcard.tertiaryinfotech.com/privacy) (PDPA) with an at-a-glance table matching the App Store privacy label; account deletion removes cards, contacts, leads, deals, tasks and appointments. |
+| 🛡️  | **Privacy**          | [Privacy policy](https://lahlahcard.tertiaryinfotech.com/privacy) (PDPA) with an at-a-glance table matching the App Store privacy label; account deletion removes cards, contacts, leads, deals, tasks and appointments. |
 
 ---
 
@@ -63,7 +63,7 @@ relationship.
 
 LahLah Card is live in production:
 
-**[tapcard.tertiaryinfotech.com](https://tapcard.tertiaryinfotech.com/)**
+**[lahlahcard.tertiaryinfotech.com](https://lahlahcard.tertiaryinfotech.com/)**
 
 ---
 
@@ -121,7 +121,7 @@ LahLah Card is now available on the App Store:
 ## Project Structure
 
 ```
-tapcard/
+LahLahCard/
 ├── prisma/
 │   ├── schema.prisma          # full data model (cards, CRM, analytics, teams)
 │   └── seed.ts                # demo account + sample data
@@ -153,8 +153,8 @@ tapcard/
 
 ```bash
 # 1. Clone
-git clone https://github.com/alfredang/tapcard.git
-cd tapcard
+git clone https://github.com/alfredang/LahLahCard.git
+cd LahLahCard
 
 # 2. Install
 npm install
@@ -273,7 +273,7 @@ Contributions are welcome!
 4. Push the branch: `git push origin feature/amazing-feature`
 5. Open a Pull Request
 
-For questions and ideas, open an [issue](https://github.com/alfredang/tapcard/issues).
+For questions and ideas, open an [issue](https://github.com/alfredang/LahLahCard/issues).
 
 ---
 

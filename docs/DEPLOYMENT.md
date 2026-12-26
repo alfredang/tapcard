@@ -17,7 +17,9 @@ carries over from your machine.
 | --- | --- | --- |
 | `DATABASE_URL` | **yes** | Postgres connection string. |
 | `AUTH_SECRET` | **yes** | Signs session cookies *and* mobile bearer tokens. Changing it logs everyone out of both web and app. |
-| `NEXT_PUBLIC_APP_URL` | **yes** | `https://tapcard.tertiaryinfotech.com`. See the warning below. |
+| `NEXT_PUBLIC_APP_URL` | **yes** | `https://lahlahcard.tertiaryinfotech.com`. See the warning below. |
+| `AUTH_URL` | **yes** | `https://lahlahcard.tertiaryinfotech.com`. Behind Coolify's proxy, sign-in needs it. |
+| `AUTH_REDIRECT_PROXY_URL` | for now | `https://tapcard.tertiaryinfotech.com/api/auth`: Google returns through the old address. See [GOOGLE_SIGNIN_SETUP.md](./GOOGLE_SIGNIN_SETUP.md), section 6. |
 | `EMAIL_SERVER` | **yes** | SMTP string. Without it, one-time codes print to the server console instead of being emailed — i.e. nobody can sign in that way. |
 | `EMAIL_FROM` | recommended | Sender shown on the code email. |
 | `GOOGLE_CLIENT_ID` | for Google sign-in | Both halves or neither. |
@@ -32,6 +34,15 @@ carries over from your machine.
 > generated from this value by `appUrl()`, so if it's wrong, cards that are
 > already printed and in people's wallets point somewhere dead.
 
+### Two domains: keep the old one
+
+The site is `lahlahcard.tertiaryinfotech.com` (since 26 December 2026). `tapcard.tertiaryinfotech.com`
+must stay in Coolify and in DNS: printed QR codes point at it, and installed apps call its `/api`
+routes. `next.config.ts` redirects its pages to the new address and leaves `/api` alone.
+
+In Coolify → the app → Configuration → **Domains**, both are listed, comma-separated, new one first.
+Coolify builds the routing labels from that field on each deploy.
+
 ### Renaming the GitHub repo
 
 Coolify deploys from a manual GitHub webhook and matches each push by the repo's full name. After a rename
@@ -44,6 +55,7 @@ the webhook still answers 200, but its body says "No matching application" and n
 1. **Redirect URI registered.** In the `Tapcard` Google Cloud project → Google
    Auth Platform → Clients → `tapcard-sociallogin`, confirm:
    ```
+   https://lahlahcard.tertiaryinfotech.com/api/auth/callback/google
    https://tapcard.tertiaryinfotech.com/api/auth/callback/google
    ```
 2. **Publish the consent screen.** Audience → *Publishing status* → **Publish app**.

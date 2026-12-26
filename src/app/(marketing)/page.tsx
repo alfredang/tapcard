@@ -39,7 +39,7 @@ const JSON_LD = {
       name: "LahLah Card",
       applicationCategory: "BusinessApplication",
       operatingSystem: "Web, iOS",
-      url: "https://tapcard.tertiaryinfotech.com",
+      url: "https://lahlahcard.tertiaryinfotech.com",
       description:
         "Smart digital business cards with a built-in CRM. Share by QR code, capture leads and manage your sales pipeline.",
       offers: {

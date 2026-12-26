@@ -63,7 +63,7 @@ async function deliverOtp(email: string, code: string) {
   //   smtp://user:pass@smtp.gmail.com:587   (Gmail app password)
   //   smtp://resend:re_xxx@smtp.resend.com:587
   const transport = nodemailer.createTransport(process.env.EMAIL_SERVER);
-  const from = process.env.EMAIL_FROM ?? "LahLah Card <no-reply@tapcard.tertiaryinfotech.com>";
+  const from = process.env.EMAIL_FROM ?? "LahLah Card <no-reply@lahlahcard.tertiaryinfotech.com>";
 
   await transport.sendMail({
     to: email,
